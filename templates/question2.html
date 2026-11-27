@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Question 2 · LGA Totals{% endblock %}
+{% block content %}
+<h1>Question 2 — LGA Totals</h1>
+<p>Totals are calculated from individual polling-unit results, as required by the test.</p>
+<form method="get" class="panel">
+<label for="lga">Local Government Area</label>
+<select id="lga" name="lga_id" required>
+<option value="">Choose LGA...</option>
+{% for lga in lgas %}<option value="{{ lga.lga_id }}" {% if selected_lga and selected_lga.lga_id == lga.lga_id %}selected{% endif %}>{{ lga.lga_name }}</option>{% endfor %}
+</select><button>Calculate totals</button>
+</form>
+{% if selected_lga %}
+<h2>{{ selected_lga.lga_name }}</h2>
+{% if results %}<table><thead><tr><th>Party</th><th>Total votes</th></tr></thead><tbody>
+{% for row in results %}<tr><td>{{ row.party_abbreviation }}</td><td>{{ "{:,}".format(row.total_votes) }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="notice">No polling-unit results found for this LGA.</p>{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Question 1 · Polling Unit{% endblock %}
+{% block content %}
+<h1>Question 1 — Polling Unit Results</h1>
+<p>Select a polling unit to see the announced party scores.</p>
+<form method="get" class="panel">
+<label for="unit">Polling unit</label>
+<select id="unit" name="polling_unit_id" required>
+<option value="">Choose polling unit...</option>
+{% for unit in units %}
+<option value="{{ unit.uniqueid }}" {% if selected_unit and selected_unit.uniqueid == unit.uniqueid %}selected{% endif %}>
+{{ unit.polling_unit_name or "Unnamed unit" }} — {{ unit.polling_unit_number or unit.uniqueid }} (ID {{ unit.uniqueid }})
+</option>
+{% endfor %}
+</select><button>Show results</button>
+</form>
+{% if selected_unit %}
+<h2>{{ selected_unit.polling_unit_name }} <small>(ID {{ selected_unit.uniqueid }})</small></h2>
+{% if results %}<table><thead><tr><th>Party</th><th>Score</th></tr></thead><tbody>
+{% for row in results %}<tr><td>{{ row.party_abbreviation }}</td><td>{{ "{:,}".format(row.party_score) }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="notice">No results have been recorded for this polling unit.</p>{% endif %}
+{% endif %}
+{% endblock %}

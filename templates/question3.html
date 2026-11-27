@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Question 3 · Add Polling Unit{% endblock %}
+{% block content %}
+<h1>Question 3 — Register Polling Unit</h1>
+<p>Enter the polling-unit details and a score for every party listed in the database.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" class="panel">
+<div class="grid">
+<div><label for="name">Polling unit name</label><input id="name" name="polling_unit_name" required maxlength="50"></div>
+<div><label for="number">Polling unit number</label><input id="number" name="polling_unit_number" required maxlength="50"></div>
+<div><label for="lga">LGA</label><select id="lga" name="lga_id" required><option value="">Choose LGA...</option>
+{% for lga in lgas %}<option value="{{ lga.lga_id }}">{{ lga.lga_name }}</option>{% endfor %}</select></div>
+<div><label for="ward">Ward</label><select id="ward" name="ward_id" required><option value="">Choose ward...</option>
+{% for ward in wards %}<option value="{{ ward.ward_id }}" data-lga="{{ ward.lga_id }}">{{ ward.ward_name }}</option>{% endfor %}</select></div>
+</div>
+<h2>Party scores</h2>
+<div class="scores">
+{% for party in parties %}
+<div class="score-row"><label for="score{{ loop.index }}">{{ party.partyname }} ({{ party.partyid }})</label>
+<input id="score{{ loop.index }}" name="scores" type="number" min="0" step="1" value="0" required></div>
+{% endfor %}
+</div>
+<button type="submit">Save polling unit and all party results</button>
+</form>
+<script>
+const lga = document.getElementById("lga");
+const ward = document.getElementById("ward");
+function filterWards() {
+  const selected = lga.value;
+  [...ward.options].forEach((option, index) => {
+    if (index === 0) { option.hidden = false; return; }
+    option.hidden = option.dataset.lga !== selected;
+  });
+  ward.value = "";
+}
+lga.addEventListener("change", filterWards);
+filterWards();
+</script>
+{% endblock %}

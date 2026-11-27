@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero"><h1>Election Results Portal</h1>
+<p>Explore polling-unit results, calculate local-government totals, or enter results for a new polling unit.</p></section>
+<div class="cards">
+<a class="card" href="/question1"><h2>Question 1</h2><p>View results for an individual polling unit.</p></a>
+<a class="card" href="/question2"><h2>Question 2</h2><p>Sum polling-unit votes by party for an LGA.</p></a>
+<a class="card" href="/question3"><h2>Question 3</h2><p>Register a polling unit and record every party's score.</p></a>
+</div>
+{% endblock %}

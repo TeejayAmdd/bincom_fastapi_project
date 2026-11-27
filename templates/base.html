@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Bincom Election Results{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">Bincom Election Results</a>
+<nav><a href="/question1">Polling Unit</a><a href="/question2">LGA Totals</a><a href="/question3">Add Polling Unit</a></nav></div></header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer class="wrap muted">Bincom Basic Programming Test · FastAPI + MySQL</footer>
+</body>
+</html>
